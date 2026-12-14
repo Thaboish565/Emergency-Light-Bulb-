@@ -1,0 +1,47 @@
+EMERGENCY BULB - ESP32-C3 FIRMWARE v0.1.2
+=========================================
+
+This folder is the software that goes onto the ESP32-C3.
+Keep the folder name "EmergencyBulbFW" - the Arduino IDE needs it to match
+the .ino file inside.
+
+1. INSTALL (once)
+   - Install the Arduino IDE 2.x (arduino.cc).
+   - File > Preferences > "Additional boards manager URLs", add:
+       https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   - Tools > Board > Boards Manager: search "esp32", install
+     "esp32 by Espressif Systems" (version 3.x).
+   No other libraries are needed.
+
+2. OPEN
+   - File > Open > EmergencyBulbFW/EmergencyBulbFW.ino
+     (all the other files open as tabs automatically)
+
+3. SETTINGS (Tools menu)
+   - Board:           ESP32C3 Dev Module
+   - USB CDC On Boot: Enabled
+   - Port:            the COM port of your board
+
+4. CHOOSE THE BOARD in config.h
+   - Dev board on your desk (default):   #define BOARD_DEVKIT
+     Mains, wall switch and battery are simulated from the web page's test
+     panel, the BOOT button and the Serial Monitor.
+   - Real v3.0 bulb board:  comment out BOARD_DEVKIT, uncomment BOARD_V3.
+   - Change the hotspot password: AP_PASSWORD (at least 8 characters).
+
+5. UPLOAD
+   - Click Upload (arrow button).
+   - If it won't connect: hold BOOT, tap RESET, release BOOT, try again.
+
+6. CHECK IT WORKS
+   - Tools > Serial Monitor at 115200 baud. You should see:
+       Emergency Smart Bulb firmware 0.1.2 (dev board, simulated sensors)
+   - On your phone, join Wi-Fi "EmergencyBulb-XXXX" (password: emergency).
+     The control page opens by itself, or go to http://192.168.4.1
+   - Optional: LED + 330 ohm resistor from GPIO7 to GND (main light) and
+     from GPIO6 to GND (emergency light).
+
+SAFETY: the v3.0 bulb board is at mains voltage. Never connect USB while it
+is on mains - program it from battery/bench supply or an isolation transformer.
+
+If the compile shows errors, copy the red text and send it to me.

@@ -1,0 +1,63 @@
+VERIFICATION REPORT - Emergency Smart Bulb v4.0 (2026-12-18)
+Tools: KiCad 7.0.11 DRC + independent shapely copper/HV checker + schematic netlist comparison.
+All checks below were run on the files inside this package.
+
+=== SCHEMATIC vs SPEC (every pin) ===
+Driver: parts 76  nets 48  single-pin nets []  MISMATCHES 0
+LED:    parts 22  nets 15  single-pin nets []  MISMATCHES 0
+
+=== DRIVER BOARD ===
+== KiCad DRC (zones refilled, project rules incl. HV clearance) ==
+** Found 7 DRC violations **
+** Found 0 unconnected pads **
+** Found 0 Footprint errors **
+Counter({'silk_over_copper': 2, 'lib_footprint_mismatch': 2, 'track_dangling': 2, 'silk_edge_clearance': 1})
+DRC errors: 0
+== Schematic vs PCB (netlist parity) ==
+sch nets(multi-pin)=48 pcb nets(multi-pin)=48 comps sch=76 pcb=76  MISMATCHES=0
+== Independent copper connectivity (shapely, not KiCad) ==
+nets checked: 48   nets with opens: 0   shorts: 0
+== Placement geometry ==
+[placement] closest part to board edge: J2 3.14 mm; parts below target (3 mm, holes 2.5 mm): 0 []
+[placement] courtyard overlaps (same side): 0 []
+GEOM_FAILS 0
+[HV] minimum copper gap between an HV net and any other net: 1.00 mm ('/HVP', '/GND', 0) (pads of the same part excluded only by DRC's NC rule)
+
+=== LED BOARD ===
+== KiCad DRC (zones refilled, project rules incl. HV clearance) ==
+** Found 4 DRC violations **
+** Found 0 unconnected pads **
+** Found 0 Footprint errors **
+Counter({'silk_overlap': 3, 'silk_over_copper': 1})
+DRC errors: 0
+== Schematic vs PCB (netlist parity) ==
+sch nets(multi-pin)=15 pcb nets(multi-pin)=15 comps sch=22 pcb=22  MISMATCHES=0
+== Independent copper connectivity (shapely, not KiCad) ==
+nets checked: 15   nets with opens: 0   shorts: 0
+== Placement geometry ==
+[placement] closest part to board edge: H2 2.54 mm; parts below target (3 mm, holes 2.5 mm): 0 []
+[placement] courtyard overlaps (same side): 0 []
+GEOM_FAILS 0
+[HV] minimum copper gap between an HV net and any other net: 0.54 mm ('/S7', '/S6', 0) (pads of the same part excluded only by DRC's NC rule)
+
+=== FAULT-INJECTION TEST (proves the checks catch real mistakes) ===
+Each fault was put into a throw-away copy of the driver board and the same checks were run.
+  open      cut the probe read-back track         -> DRC 1 error, 1 open net          CAUGHT
+  short     bridge mains probe resistor R14        -> DRC 3 errors, 1 short, HV 0.00   CAUGHT
+  hvgap     signal track 0.54 mm from mains        -> DRC 2 errors, HV gap 0.54 mm     CAUGHT
+  netswap   wrong net on R12 pad                   -> 4 parity mismatches, open+short  CAUGHT
+  buckopen  cut the BP2525 switch-node track       -> DRC 1 error, 1 open net          CAUGHT
+  hvfgap    GND track 0.5 mm from buck switch node -> DRC 1 error, HV gap 0.50 mm      CAUGHT
+6 of 6 faults caught. The real board shows none of them.
+
+=== NOTES ON THE WARNINGS (not errors) ===
+Driver board:
+  silk_over_copper x2      the mains-danger and program texts cross copper; they print fine.
+  lib_footprint_mismatch x2  U6 DRAIN pad trimmed on purpose (see README); the U5 ESP32 module
+                           footprint differs slightly from KiCad's library copy (same
+                           warning as v3.0).
+  track_dangling x2        two short GND stubs left by the router; harmless, removing them
+                           broke a ground joint, so they stay.
+  silk_edge_clearance x1   board title text close to the edge.
+LED board: silk overlaps on the warning text, same as v3.0.
+LED board HV gap 0.54 mm is between neighbouring LEDs in the same string (~36 V apart), as in v3.0.

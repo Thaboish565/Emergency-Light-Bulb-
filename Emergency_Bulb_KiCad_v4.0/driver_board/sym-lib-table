@@ -1,0 +1,4 @@
+(sym_lib_table
+  (lib (name "bulb_lite")(type "KiCad")(uri "${KIPRJMOD}/bulb_lite.kicad_sym")(options "")(descr "Smart-lite custom symbols"))
+  (lib (name "bulb")(type "KiCad")(uri "${KIPRJMOD}/bulb.kicad_sym")(options "")(descr "v2 symbols"))
+)

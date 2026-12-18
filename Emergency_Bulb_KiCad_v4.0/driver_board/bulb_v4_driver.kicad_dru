@@ -1,0 +1,14 @@
+(version 1)
+# Non-isolated board: mains nodes (up to ~360 V peak) keep 1.0 mm from everything else.
+# HVF = the BP2525's floating side (BUCK_SW/CS/VCC): at mains potential vs the rest,
+# but only a few volts apart from each other, so 0.2 mm between those three nets.
+(rule "HV clearance"
+  (condition "(A.NetClass == 'HV' || B.NetClass == 'HV' || A.NetClass == 'HVF' || B.NetClass == 'HVF') && !(A.NetClass == 'HVF' && B.NetClass == 'HVF')")
+  (constraint clearance (min 1.0mm)))
+(rule "HV pad to pad creepage under parts"
+  (condition "(A.NetClass == 'HV' || A.NetClass == 'HVF') && (B.NetClass == 'HV' || B.NetClass == 'HVF') && !(A.NetClass == 'HVF' && B.NetClass == 'HVF') && A.Net != B.Net && A.Type == 'Track'")
+  (constraint clearance (min 1.0mm)))
+# Unused (NC) pins of SM2082 sit 1.27 mm from OUT by package design; they carry no net
+(rule "HV to no-net pad"
+  (condition "A.NetClass == 'HV' && B.NetName == ''")
+  (constraint clearance (min 0.5mm)))

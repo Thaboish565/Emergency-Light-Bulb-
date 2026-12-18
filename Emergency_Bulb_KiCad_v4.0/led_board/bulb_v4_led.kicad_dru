@@ -1,0 +1,6 @@
+(version 1)
+# Aluminium LED board, solder-masked (coated): IPC-2221B B4 needs 0.4 mm up to 300 V; we keep 0.5 mm.
+# Each 2835 LED has only 0.55 mm between its own pads (36 V across one LED), so 1.0 mm is not possible here.
+(rule "HV clearance LED board"
+  (condition "A.NetClass == 'HV' || B.NetClass == 'HV'")
+  (constraint clearance (min 0.5mm)))
